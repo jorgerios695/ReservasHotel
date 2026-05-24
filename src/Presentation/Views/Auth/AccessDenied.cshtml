@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="container py-5 text-center">
+    <i class="fas fa-ban" style="font-size:5rem;color:#e0b0b0;display:block;margin-bottom:16px;"></i>
+    <h2 style="color:#8B0000;font-weight:700;">Acceso Denegado</h2>
+    <p style="color:#777;font-size:0.9rem;margin-top:8px;">
+        No tiene permisos para acceder a esta página.
+    </p>
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a asp-action="Index" asp-controller="Home" class="btn-fodun px-4 py-2">
+            <i class="fas fa-home me-2"></i>Ir al Inicio
+        </a>
+        <a asp-action="Login" asp-controller="Auth" class="btn-fodun-outline px-4 py-2">
+            <i class="fas fa-sign-in-alt me-2"></i>Cambiar cuenta
+        </a>
+    </div>
+</div>

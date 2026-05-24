@@ -1,0 +1,128 @@
+@model PruebaTecnica.Core.Results.PaginatedResult<PruebaTecnica.Application.Features.Reservas.Dtos.ReservaDto>
+@{ ViewData["Title"] = "Mis Reservas"; }
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title mb-0">
+            <i class="fas fa-calendar-alt me-2"></i>Mis Reservas
+        </div>
+        <a asp-action="Create" class="btn-fodun">
+            <i class="fas fa-plus me-1"></i>Nueva Reserva
+        </a>
+    </div>
+
+    @if (!Model.Items.Any())
+    {
+        <div style="background:#fff;border:1px solid #e0e0e0;padding:30px;text-align:center;color:#777;">
+            <i class="fas fa-calendar-times" style="font-size:2.5rem;color:#ddd;display:block;margin-bottom:12px;"></i>
+            No tiene reservas registradas.
+            <br />
+            <a asp-action="Create" style="color:#8B0000;font-size:0.85rem;">Realizar su primera reserva</a>
+        </div>
+    }
+    else
+    {
+        <div class="fodun-panel">
+            <div class="table-responsive">
+                <table class="fodun-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Sede</th>
+                            <th>Ciudad</th>
+                            <th>Alojamiento</th>
+                            <th>Llegada</th>
+                            <th>Salida</th>
+                            <th>Personas</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Items)
+                        {
+                            var estadoStyle = r.Estado == 2
+                                ? "background:#155724;color:#fff;"
+                                : r.Estado == 3
+                                    ? "background:#8B0000;color:#fff;"
+                                    : "background:#856404;color:#fff;";
+                            <tr>
+                                <td class="text-center">@r.Id</td>
+                                <td><strong>@r.NombreSede</strong></td>
+                                <td>@r.Ciudad</td>
+                                <td>@r.NombreAlojamiento</td>
+                                <td>@r.FechaInicio.ToString("dd/MM/yyyy")</td>
+                                <td>@r.FechaFin.ToString("dd/MM/yyyy")</td>
+                                <td class="text-center">@r.NumeroPersonas</td>
+                                <td class="text-center">$@r.TotalCalculado.ToString("N0")</td>
+                                <td class="text-center">
+                                    <span style="@estadoStyle padding:2px 8px;border-radius:2px;font-size:0.75rem;font-weight:600;">
+                                        @r.EstadoNombre
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex gap-1 justify-content-center">
+                                        <a asp-action="Details" asp-route-id="@r.Id" class="btn-fodun-outline btn-fodun-sm">Ver</a>
+                                        @if (r.Estado != 3)
+                                        {
+                                            <form asp-action="Cancel" asp-route-id="@r.Id" method="post"
+                                                  class="form-confirm-cancel">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-fodun btn-fodun-sm"
+                                                        style="background:#6c757d;">Cancelar</button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Paginación -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="d-flex justify-content-between align-items-center mt-3" style="font-size:0.82rem;color:#666;">
+                <span>
+                    Mostrando @((Model.PageNumber - 1) * Model.PageSize + 1)
+                    – @(Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount))
+                    de @Model.TotalCount reservas
+                </span>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-pageNumber="@(Model.PageNumber - 1)"
+                               asp-route-pageSize="@Model.PageSize">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        @for (var p = 1; p <= Model.TotalPages; p++)
+                        {
+                            <li class="page-item @(p == Model.PageNumber ? "active" : "")">
+                                <a class="page-link"
+                                   asp-action="Index"
+                                   asp-route-pageNumber="@p"
+                                   asp-route-pageSize="@Model.PageSize">@p</a>
+                            </li>
+                        }
+                        <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-pageNumber="@(Model.PageNumber + 1)"
+                               asp-route-pageSize="@Model.PageSize">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        }
+    }
+
+</div>

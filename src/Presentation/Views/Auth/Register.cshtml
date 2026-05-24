@@ -1,0 +1,84 @@
+@model PruebaTecnica.Application.Features.Auth.Commands.Register.RegisterCommand
+@{
+    ViewData["Title"] = "Registro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="login-box">
+                <h5><i class="fas fa-user-plus me-2" style="color:#8B0000;"></i>Crear cuenta nueva</h5>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert-fodun-error mb-3">
+                        <div asp-validation-summary="All"></div>
+                    </div>
+                }
+
+                <form asp-action="Register" method="post">
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    @Html.AntiForgeryToken()
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label asp-for="FirstName" class="fodun-label">Nombre</label>
+                            <input asp-for="FirstName" class="fodun-input" maxlength="100" placeholder="Juan" />
+                            <span asp-validation-for="FirstName" class="text-danger" style="font-size:0.75rem;"></span>
+                        </div>
+                        <div class="col-6">
+                            <label asp-for="LastName" class="fodun-label">Apellido</label>
+                            <input asp-for="LastName" class="fodun-input" maxlength="100" placeholder="Pérez" />
+                            <span asp-validation-for="LastName" class="text-danger" style="font-size:0.75rem;"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="UserName" class="fodun-label">Usuario</label>
+                        <input asp-for="UserName" class="fodun-input" minlength="3" maxlength="50"
+                               autocomplete="username" placeholder="mi_usuario" />
+                        <span asp-validation-for="UserName" class="text-danger" style="font-size:0.75rem;"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="fodun-label">
+                            Correo electrónico <small style="color:#999;">(opcional)</small>
+                        </label>
+                        <input asp-for="Email" type="email" class="fodun-input"
+                               autocomplete="email" placeholder="correo@ejemplo.com" />
+                        <span asp-validation-for="Email" class="text-danger" style="font-size:0.75rem;"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="fodun-label">Contraseña</label>
+                        <input asp-for="Password" type="password" class="fodun-input"
+                               minlength="6" autocomplete="new-password" placeholder="••••••••" />
+                        <span asp-validation-for="Password" class="text-danger" style="font-size:0.75rem;"></span>
+                        <small style="color:#888;font-size:0.75rem;">Mínimo 6 caracteres, una mayúscula y un número.</small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ConfirmPassword" class="fodun-label">Confirmar contraseña</label>
+                        <input asp-for="ConfirmPassword" type="password" class="fodun-input"
+                               autocomplete="new-password" placeholder="••••••••" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger" style="font-size:0.75rem;"></span>
+                    </div>
+
+                    <button type="submit" class="btn-fodun w-100 py-2" style="font-size:0.9rem;">
+                        <i class="fas fa-user-plus me-2"></i>Crear cuenta
+                    </button>
+                </form>
+
+                <div class="text-center mt-3" style="font-size:0.83rem;color:#666;">
+                    ¿Ya tiene cuenta?
+                    <a asp-action="Login" asp-controller="Auth" style="color:#8B0000;text-decoration:none;font-weight:600;">
+                        Inicie sesión aquí
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

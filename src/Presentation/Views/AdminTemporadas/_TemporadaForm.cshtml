@@ -1,0 +1,28 @@
+@using PruebaTecnica.Presentation.ViewModels.Admin
+@model TemporadaFormVm
+
+<div class="mb-3">
+    <label class="fodun-label">Nombre</label>
+    <input asp-for="Nombre" class="fodun-input" placeholder="Ej: Alta Temporada" required />
+    <span asp-validation-for="Nombre" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label class="fodun-label">Tipo</label>
+    <select asp-for="Tipo" class="fodun-input">
+        <option value="1">Baja</option>
+        <option value="2">Alta</option>
+        <option value="3">Especial</option>
+    </select>
+</div>
+<div class="row g-3">
+    <div class="col-6">
+        <label class="fodun-label">Fecha inicio</label>
+        <input asp-for="FechaInicio" type="date" class="fodun-input" required />
+        <span asp-validation-for="FechaInicio" class="text-danger small"></span>
+    </div>
+    <div class="col-6">
+        <label class="fodun-label">Fecha fin</label>
+        <input asp-for="FechaFin" type="date" class="fodun-input" required />
+        <span asp-validation-for="FechaFin" class="text-danger small"></span>
+    </div>
+</div>

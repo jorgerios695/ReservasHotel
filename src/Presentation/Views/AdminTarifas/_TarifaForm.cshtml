@@ -1,0 +1,45 @@
+@using PruebaTecnica.Presentation.ViewModels.Admin
+@model TarifaFormVm
+
+<div class="mb-3">
+    <label class="fodun-label">Sede</label>
+    <select asp-for="SedeId" id="SedeId" class="fodun-input" asp-items="Model.Sedes" required>
+        <option value="">-- Seleccione sede --</option>
+    </select>
+    <span asp-validation-for="SedeId" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label class="fodun-label">Alojamiento</label>
+    <select asp-for="AlojamientoId" id="AlojamientoId" class="fodun-input" asp-items="Model.Alojamientos" required>
+        <option value="">-- Seleccione alojamiento --</option>
+    </select>
+    <span asp-validation-for="AlojamientoId" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label class="fodun-label">Temporada</label>
+    <select asp-for="TemporadaId" class="fodun-input" asp-items="Model.Temporadas" required>
+        <option value="">-- Seleccione temporada --</option>
+    </select>
+    <span asp-validation-for="TemporadaId" class="text-danger small"></span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-6">
+        <label class="fodun-label">Personas mínimo</label>
+        <input asp-for="NumeroPersonasMin" type="number" class="fodun-input" min="1" required />
+    </div>
+    <div class="col-6">
+        <label class="fodun-label">Personas máximo</label>
+        <input asp-for="NumeroPersonasMax" type="number" class="fodun-input" min="1" required />
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-6">
+        <label class="fodun-label">Precio por noche</label>
+        <input asp-for="PrecioNoche" type="number" class="fodun-input" min="0" step="1000" required />
+        <span asp-validation-for="PrecioNoche" class="text-danger small"></span>
+    </div>
+    <div class="col-6">
+        <label class="fodun-label">Precio persona adicional</label>
+        <input asp-for="PrecioPersonaAdicional" type="number" class="fodun-input" min="0" step="1000" />
+    </div>
+</div>

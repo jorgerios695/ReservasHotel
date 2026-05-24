@@ -1,0 +1,84 @@
+@model PruebaTecnica.Application.Features.Auth.Commands.Login.LoginCommand
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+            <div class="row g-0" style="border:1px solid #d0d0d0;border-radius:4px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.08);">
+
+                <!-- Panel izquierdo: banner FODUN -->
+                <div class="col-md-4 d-flex flex-column align-items-center justify-content-center py-5 px-3 text-white"
+                     style="background:linear-gradient(160deg,#6B0000 0%,#8B0000 60%,#A52020 100%);">
+                    <div style="width:70px;height:70px;border:3px solid rgba(255,255,255,0.7);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+                        <i class="fas fa-building" style="font-size:1.8rem;"></i>
+                    </div>
+                    <div style="font-size:1.4rem;font-weight:900;letter-spacing:3px;text-align:center;">FODUN</div>
+                    <div style="font-size:0.7rem;text-align:center;opacity:.75;margin-top:4px;line-height:1.4;">
+                        Fondo de Docentes<br/>Universidad Nacional
+                    </div>
+                    <hr style="border-color:rgba(255,255,255,0.3);width:60%;margin:20px 0;" />
+                    <div style="font-size:0.75rem;text-align:center;opacity:.8;line-height:1.5;">
+                        Sistema de Reservas<br/>Sedes Recreativas<br/>y Apartamentos
+                    </div>
+                </div>
+
+                <!-- Panel derecho: formulario -->
+                <div class="col-md-8 bg-white p-4">
+                    <h5 style="background:#f5f5f5;border:1px solid #ddd;padding:8px 12px;font-size:0.9rem;font-weight:600;color:#444;border-radius:2px;margin-bottom:20px;">
+                        <i class="fas fa-sign-in-alt me-2" style="color:#8B0000;"></i>Ingreso al Sistema
+                    </h5>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert-fodun-error">
+                            <div asp-validation-summary="All"></div>
+                        </div>
+                    }
+
+                    <form asp-action="Login" method="post">
+                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="fodun-label">Usuario</label>
+                            <input asp-for="UserName" type="text" class="fodun-input" autocomplete="username"
+                                   placeholder="su nombre de usuario" />
+                            <span asp-validation-for="UserName" class="text-danger" style="font-size:0.75rem;"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="fodun-label">Contraseña</label>
+                            <input asp-for="Password" type="password" class="fodun-input" autocomplete="current-password"
+                                   placeholder="••••••••" />
+                            <span asp-validation-for="Password" class="text-danger" style="font-size:0.75rem;"></span>
+                        </div>
+
+                        <div class="mb-3 text-end">
+                            <a asp-action="ForgotPassword" asp-controller="Auth"
+                               style="font-size:0.78rem;color:#8B0000;text-decoration:none;">
+                                ¿Olvidó su contraseña?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn-fodun w-100 py-2" style="font-size:0.9rem;">
+                            <i class="fas fa-sign-in-alt me-2"></i>Ingresar
+                        </button>
+                    </form>
+
+                    <hr style="margin:20px 0;" />
+
+                    <div class="register-banner" onclick="window.location='@Url.Action("Register","Auth")'">
+                        <div class="big"><i class="fas fa-user-plus me-2"></i>Registrarse</div>
+                        <div class="small-text">¿No tiene cuenta? Créela aquí</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

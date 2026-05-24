@@ -1,0 +1,18 @@
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.AssemblyInfoInputs.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.AssemblyInfo.cs
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.csproj.CoreCompileInputs.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.deps.json
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.deps.json
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.AssemblyInfoInputs.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.AssemblyInfo.cs
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.csproj.CoreCompileInputs.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Core\obj\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb

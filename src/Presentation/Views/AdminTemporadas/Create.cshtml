@@ -1,0 +1,23 @@
+@using PruebaTecnica.Presentation.ViewModels.Admin
+@model TemporadaFormVm
+@{ ViewData["Title"] = "Nueva Temporada"; }
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title mb-0"><i class="fas fa-sun me-2"></i>Nueva Temporada</div>
+                <a asp-action="Index" class="btn-fodun-outline"><i class="fas fa-arrow-left me-1"></i>Volver</a>
+            </div>
+            <div class="fodun-panel p-3">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    @await Html.PartialAsync("_TemporadaForm", Model)
+                    <button type="submit" class="btn-fodun w-100 py-2 mt-3">
+                        <i class="fas fa-save me-2"></i>Guardar Temporada
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

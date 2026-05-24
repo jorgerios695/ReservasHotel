@@ -1,0 +1,86 @@
+@using PruebaTecnica.Application.Features.Admin.Usuarios.Dtos
+@model System.Collections.Generic.IReadOnlyList<UsuarioAdminDto>
+@{ ViewData["Title"] = "Gestión de Usuarios"; }
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title mb-0">
+            <i class="fas fa-users me-2"></i>Gestión de Usuarios
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="btn-fodun-outline">
+            <i class="fas fa-arrow-left me-1"></i>Panel Admin
+        </a>
+    </div>
+
+    <div class="fodun-panel">
+        <div class="table-responsive">
+            <table class="fodun-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Último acceso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        var esAdmin = u.Roles.Contains("Administrador");
+                        var estadoStyle = u.IsActive ? "background:#155724;color:#fff;" : "background:#8B0000;color:#fff;";
+                        <tr>
+                            <td>@u.Id</td>
+                            <td><strong>@u.FirstName @u.LastName</strong></td>
+                            <td>@u.Email</td>
+                            <td>@u.UserName</td>
+                            <td>
+                                <span style="@(esAdmin ? "background:#8B0000;" : "background:#856404;") color:#fff;padding:2px 8px;border-radius:2px;font-size:0.75rem;font-weight:600;">
+                                    @(u.Roles.FirstOrDefault() ?? "Sin rol")
+                                </span>
+                            </td>
+                            <td>
+                                <span style="@estadoStyle padding:2px 8px;border-radius:2px;font-size:0.75rem;font-weight:600;">
+                                    @(u.IsActive ? "Activo" : "Inactivo")
+                                </span>
+                            </td>
+                            <td style="font-size:0.82rem;color:#777;">
+                                @(u.LastLogin.HasValue ? u.LastLogin.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm") : "Nunca")
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1 flex-wrap">
+                                    <form asp-action="ToggleActive" asp-route-id="@u.Id" method="post" class="form-confirm-toggle">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn-fodun btn-fodun-sm"
+                                                style="background:@(u.IsActive ? "#6c757d" : "#155724");">
+                                            @(u.IsActive ? "Desactivar" : "Activar")
+                                        </button>
+                                    </form>
+                                    @if (esAdmin)
+                                    {
+                                        <form asp-action="SetRole" asp-route-id="@u.Id" asp-route-role="Cliente" method="post" class="form-confirm-toggle">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-fodun-outline btn-fodun-sm">→ Cliente</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="SetRole" asp-route-id="@u.Id" asp-route-role="Administrador" method="post" class="form-confirm-toggle">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-fodun-outline btn-fodun-sm">→ Admin</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

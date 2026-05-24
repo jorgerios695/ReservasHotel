@@ -1,0 +1,26 @@
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.csproj.AssemblyReference.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.AssemblyInfoInputs.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.AssemblyInfo.cs
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.csproj.CoreCompileInputs.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.deps.json
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.pdb
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTe.64F57996.Up2Date
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.deps.json
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.csproj.AssemblyReference.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.AssemblyInfoInputs.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.AssemblyInfo.cs
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.csproj.CoreCompileInputs.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTe.64F57996.Up2Date
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Application\obj\Debug\netcoreapp3.1\PruebaTecnica.Application.pdb

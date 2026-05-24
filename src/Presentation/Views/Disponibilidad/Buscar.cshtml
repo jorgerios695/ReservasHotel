@@ -1,0 +1,87 @@
+@model IEnumerable<PruebaTecnica.Application.Features.Disponibilidad.Dtos.HabitacionDisponibleDto>
+@{ ViewData["Title"] = "Resultados de Disponibilidad"; }
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <div class="section-title mb-1">
+                <i class="fas fa-check-circle me-2"></i>Alojamientos Disponibles
+            </div>
+            <small style="color:#777;">
+                <i class="fas fa-calendar me-1"></i>@ViewBag.FechaInicio → @ViewBag.FechaFin
+                @if (ViewBag.NumPersonas != null)
+                {
+                    <span class="ms-2"><i class="fas fa-users me-1"></i>@ViewBag.NumPersonas personas</span>
+                }
+            </small>
+        </div>
+        <a asp-action="Index" class="btn-fodun-outline">
+            <i class="fas fa-search me-1"></i>Nueva búsqueda
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert-fodun-error">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            No hay alojamientos disponibles para las fechas y parámetros seleccionados.
+        </div>
+    }
+    else
+    {
+        <div class="fodun-panel">
+            <div class="table-responsive">
+                <table class="fodun-table">
+                    <thead>
+                        <tr>
+                            <th>Sede</th>
+                            <th>Ciudad</th>
+                            <th>Alojamiento</th>
+                            <th>Nro.</th>
+                            <th>Tipo</th>
+                            <th>Capacidad</th>
+                            <th>Disponibilidad</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><strong>@item.NombreSede</strong></td>
+                                <td>@item.Ciudad</td>
+                                <td>@item.NombreAlojamiento</td>
+                                <td class="text-center">@item.NumeroHabitacion</td>
+                                <td>
+                                    @(item.TipoAlojamiento == 1 ? "Habitación" : item.TipoAlojamiento == 2 ? "Cabaña" : "Apartamento")
+                                </td>
+                                <td class="text-center">@item.CapacidadPersonas pers.</td>
+                                <td class="text-center">
+                                    <i class="fas fa-check-circle status-available"></i>
+                                    <span style="font-size:0.78rem;color:#218838;">Disponible</span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex gap-1 justify-content-center">
+                                        <a asp-controller="Disponibilidad" asp-action="Calcular"
+                                           asp-route-sedeId="@item.SedeId"
+                                           asp-route-alojamientoId="@item.AlojamientoId"
+                                           asp-route-numHabitaciones="1"
+                                           asp-route-numPersonas="@(ViewBag.NumPersonas ?? 1)"
+                                           asp-route-fechaInicio="@ViewBag.FechaInicio"
+                                           asp-route-fechaFin="@ViewBag.FechaFin"
+                                           class="btn-fodun-outline btn-fodun-sm">Tarifa</a>
+                                        <a asp-controller="Reservas" asp-action="Create"
+                                           asp-route-alojamientoId="@item.AlojamientoId"
+                                           class="btn-fodun btn-fodun-sm">Reservar</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+</div>

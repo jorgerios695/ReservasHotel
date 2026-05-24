@@ -1,0 +1,87 @@
+@{ ViewData["Title"] = "Panel de Administración"; }
+
+<div class="container py-4">
+
+    <div class="section-title">
+        <i class="fas fa-cog me-2"></i>Panel de Administración
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="fodun-panel text-center p-3">
+                <div style="font-size:2rem;color:#8B0000;"><i class="fas fa-users"></i></div>
+                <div style="font-size:1.6rem;font-weight:900;">@ViewBag.TotalUsuarios</div>
+                <div style="color:#777;font-size:0.8rem;">Usuarios</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="fodun-panel text-center p-3">
+                <div style="font-size:2rem;color:#8B0000;"><i class="fas fa-map-marker-alt"></i></div>
+                <div style="font-size:1.6rem;font-weight:900;">@ViewBag.TotalSedes</div>
+                <div style="color:#777;font-size:0.8rem;">Sedes</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="fodun-panel text-center p-3">
+                <div style="font-size:2rem;color:#8B0000;"><i class="fas fa-bed"></i></div>
+                <div style="font-size:1.6rem;font-weight:900;">@ViewBag.TotalAlojamientos</div>
+                <div style="color:#777;font-size:0.8rem;">Alojamientos</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="fodun-panel text-center p-3">
+                <div style="font-size:2rem;color:#8B0000;"><i class="fas fa-sun"></i></div>
+                <div style="font-size:1.6rem;font-weight:900;">@ViewBag.TotalTemporadas</div>
+                <div style="color:#777;font-size:0.8rem;">Temporadas</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="fodun-panel text-center p-3">
+                <div style="font-size:2rem;color:#8B0000;"><i class="fas fa-tags"></i></div>
+                <div style="font-size:1.6rem;font-weight:900;">@ViewBag.TotalTarifas</div>
+                <div style="color:#777;font-size:0.8rem;">Tarifas</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="fodun-panel text-center p-3">
+                <div style="font-size:2rem;color:#8B0000;"><i class="fas fa-calendar-check"></i></div>
+                <div style="font-size:1.6rem;font-weight:900;">@ViewBag.TotalReservas</div>
+                <div style="color:#777;font-size:0.8rem;">Reservas</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-4">
+            <a asp-controller="AdminUsuarios" asp-action="Index" class="fodun-panel d-block p-3 text-decoration-none" style="border-left:4px solid #8B0000;">
+                <div style="font-weight:700;color:#8B0000;"><i class="fas fa-users me-2"></i>Gestión de Usuarios</div>
+                <div style="color:#777;font-size:0.85rem;margin-top:4px;">Activar/desactivar, asignar roles</div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a asp-controller="AdminSedes" asp-action="Index" class="fodun-panel d-block p-3 text-decoration-none" style="border-left:4px solid #8B0000;">
+                <div style="font-weight:700;color:#8B0000;"><i class="fas fa-map-marker-alt me-2"></i>Gestión de Sedes</div>
+                <div style="color:#777;font-size:0.85rem;margin-top:4px;">Crear, editar y gestionar sedes</div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a asp-controller="AdminAlojamientos" asp-action="Index" class="fodun-panel d-block p-3 text-decoration-none" style="border-left:4px solid #8B0000;">
+                <div style="font-weight:700;color:#8B0000;"><i class="fas fa-bed me-2"></i>Gestión de Alojamientos</div>
+                <div style="color:#777;font-size:0.85rem;margin-top:4px;">Habitaciones, cabañas y apartamentos</div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a asp-controller="AdminTemporadas" asp-action="Index" class="fodun-panel d-block p-3 text-decoration-none" style="border-left:4px solid #8B0000;">
+                <div style="font-weight:700;color:#8B0000;"><i class="fas fa-sun me-2"></i>Gestión de Temporadas</div>
+                <div style="color:#777;font-size:0.85rem;margin-top:4px;">Alta, baja y especial</div>
+            </a>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <a asp-controller="AdminTarifas" asp-action="Index" class="fodun-panel d-block p-3 text-decoration-none" style="border-left:4px solid #8B0000;">
+                <div style="font-weight:700;color:#8B0000;"><i class="fas fa-tags me-2"></i>Gestión de Tarifas</div>
+                <div style="color:#777;font-size:0.85rem;margin-top:4px;">Precios por sede, temporada y personas</div>
+            </a>
+        </div>
+    </div>
+
+</div>

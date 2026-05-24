@@ -1,0 +1,69 @@
+@using PruebaTecnica.Core.Entities
+@model IEnumerable<Temporada>
+@{ ViewData["Title"] = "Gestión de Temporadas"; }
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title mb-0">
+            <i class="fas fa-sun me-2"></i>Gestión de Temporadas
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Create" class="btn-fodun"><i class="fas fa-plus me-1"></i>Nueva</a>
+            <a asp-controller="Admin" asp-action="Index" class="btn-fodun-outline"><i class="fas fa-arrow-left me-1"></i>Panel Admin</a>
+        </div>
+    </div>
+
+    <div class="fodun-panel">
+        <div class="table-responsive">
+            <table class="fodun-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Fecha inicio</th>
+                        <th>Fecha fin</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        var tipoLabel = t.Tipo switch {
+                            PruebaTecnica.Core.Enums.TipoTemporada.Alta     => "Alta",
+                            PruebaTecnica.Core.Enums.TipoTemporada.Especial => "Especial",
+                            _                                                => "Baja"
+                        };
+                        <tr>
+                            <td>@t.Id</td>
+                            <td><strong>@t.Nombre</strong></td>
+                            <td>@tipoLabel</td>
+                            <td>@t.FechaInicio.ToString("dd/MM/yyyy")</td>
+                            <td>@t.FechaFin.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <span style="@(t.IsActive ? "background:#155724;" : "background:#8B0000;") color:#fff;padding:2px 8px;border-radius:2px;font-size:0.75rem;font-weight:600;">
+                                    @(t.IsActive ? "Activo" : "Inactivo")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a asp-action="Edit" asp-route-id="@t.Id" class="btn-fodun-outline btn-fodun-sm">Editar</a>
+                                    <form asp-action="Toggle" asp-route-id="@t.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn-fodun btn-fodun-sm"
+                                                style="background:@(t.IsActive ? "#6c757d" : "#155724");">
+                                            @(t.IsActive ? "Desactivar" : "Activar")
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

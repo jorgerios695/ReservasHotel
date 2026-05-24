@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-8">
+            <h1 style="font-size:2rem;font-weight:900;color:#00008B;">
+                Sistema de Reservas FODUN
+            </h1>
+            <p style="color:#555;font-size:1rem;margin-top:8px;">
+                Reserve su estadía en nuestras sedes recreativas y apartamentos de manera rápida y sencilla.
+                Consulte disponibilidad, tarifas y realice su reserva en línea.
+            </p>
+            <div class="mt-4 d-flex gap-2 flex-wrap">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Sedes" asp-action="Index" class="btn-fodun px-4 py-2">
+                        <i class="fas fa-map-marker-alt me-2"></i>Ver Sedes
+                    </a>
+                    <a asp-controller="Disponibilidad" asp-action="Index" class="btn-fodun-outline px-4 py-2">
+                        <i class="fas fa-calendar-check me-2"></i>Consultar Disponibilidad
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Auth" asp-action="Login" class="btn-fodun px-4 py-2">
+                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                    </a>
+                    <a asp-controller="Auth" asp-action="Register" class="btn-fodun-outline px-4 py-2">
+                        <i class="fas fa-user-plus me-2"></i>Registrarse
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="col-md-4 text-center d-none d-md-block">
+            <i class="fas fa-umbrella-beach" style="font-size:6rem;color:#e8c0c0;"></i>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="fodun-panel h-100">
+                <div class="fodun-panel-header"><i class="fas fa-map-marked-alt me-2"></i>Sedes Recreativas</div>
+                <div class="p-3" style="font-size:0.85rem;color:#555;">
+                    Acceda a nuestras sedes recreativas con cabañas, habitaciones y apartamentos disponibles
+                    en múltiples ciudades del país.
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="fodun-panel h-100">
+                <div class="fodun-panel-header"><i class="fas fa-calendar-alt me-2"></i>Disponibilidad en línea</div>
+                <div class="p-3" style="font-size:0.85rem;color:#555;">
+                    Consulte la disponibilidad por fechas y número de personas utilizando nuestro
+                    sistema en tiempo real.
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="fodun-panel h-100">
+                <div class="fodun-panel-header"><i class="fas fa-tags me-2"></i>Tarifas preferenciales</div>
+                <div class="p-3" style="font-size:0.85rem;color:#555;">
+                    Benefíciese de tarifas especiales para docentes de la Universidad Nacional,
+                    con precios por temporada baja, alta y especial.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

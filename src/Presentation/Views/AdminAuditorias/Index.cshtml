@@ -1,0 +1,350 @@
+@using PruebaTecnica.Application.Features.Admin.Auditorias.Dtos
+@model AuditoriasResultDto
+@{
+    ViewData["Title"] = "Auditorías";
+    var tab      = Model.TabActiva;
+    var pageSize = Model.PageSize;
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title mb-0">
+            <i class="fas fa-shield-alt me-2"></i>Auditorías
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="btn-fodun-outline">
+            <i class="fas fa-arrow-left me-1"></i>Panel Admin
+        </a>
+    </div>
+
+    <!-- Tabs de navegación -->
+    <ul class="nav nav-tabs mb-3" style="border-bottom:2px solid #e0e0e0;">
+        <li class="nav-item">
+            <a class="nav-link @(tab == "accesos" ? "active" : "")"
+               asp-action="Index"
+               asp-route-tab="accesos"
+               asp-route-pageNumber="1"
+               asp-route-pageSize="@pageSize"
+               style="@(tab == "accesos" ? "color:#8B0000;border-color:#8B0000 #8B0000 #fff;font-weight:600;" : "color:#666;")">
+                <i class="fas fa-sign-in-alt me-1"></i>Log de Accesos
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link @(tab == "reservas" ? "active" : "")"
+               asp-action="Index"
+               asp-route-tab="reservas"
+               asp-route-pageNumber="1"
+               asp-route-pageSize="@pageSize"
+               style="@(tab == "reservas" ? "color:#8B0000;border-color:#8B0000 #8B0000 #fff;font-weight:600;" : "color:#666;")">
+                <i class="fas fa-calendar-check me-1"></i>Log de Reservas
+            </a>
+        </li>
+    </ul>
+
+    @if (tab == "accesos" && Model.Accesos != null)
+    {
+        var accesos = Model.Accesos;
+
+        <!-- Filtros -->
+        <div class="fodun-panel mb-3">
+            <div class="fodun-panel-header">Filtrar accesos</div>
+            <div class="p-3">
+                <form asp-action="Index" method="get">
+                    <input type="hidden" name="tab"        value="accesos" />
+                    <input type="hidden" name="pageNumber" value="1" />
+                    <input type="hidden" name="pageSize"   value="@pageSize" />
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="fodun-label">Resultado</label>
+                            @{
+                                var selTodos  = !Model.FiltroExitoso.HasValue ? "selected" : null;
+                                var selExito  = Model.FiltroExitoso == true  ? "selected" : null;
+                                var selFallo  = Model.FiltroExitoso == false ? "selected" : null;
+                            }
+                            <select name="exitoso" class="fodun-input">
+                                <option value="" selected="@selTodos">Todos</option>
+                                <option value="true"  selected="@selExito">Exitosos</option>
+                                <option value="false" selected="@selFallo">Fallidos</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn-fodun w-100 py-2">
+                                <i class="fas fa-filter me-1"></i>Filtrar
+                            </button>
+                        </div>
+                        <div class="col-md-2">
+                            <a asp-action="Index" asp-route-tab="accesos"
+                               class="btn-fodun-outline w-100 py-2 text-center d-block">Todos</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Contador + selector de página -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span style="font-size:0.82rem;color:#666;">
+                @if (accesos.TotalCount > 0)
+                {
+                    <text>
+                        Mostrando @((accesos.PageNumber - 1) * accesos.PageSize + 1)
+                        – @(Math.Min(accesos.PageNumber * accesos.PageSize, accesos.TotalCount))
+                        de <strong>@accesos.TotalCount</strong> registros
+                    </text>
+                }
+                else { <text>Sin registros</text> }
+            </span>
+            <form asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+                <input type="hidden" name="tab"        value="accesos" />
+                <input type="hidden" name="pageNumber" value="1" />
+                <input type="hidden" name="exitoso"    value="@Model.FiltroExitoso" />
+                <label class="fodun-label mb-0" style="white-space:nowrap;">Registros por página</label>
+                @{ var s20 = pageSize==20?"selected":null; var s50 = pageSize==50?"selected":null; var s100 = pageSize==100?"selected":null; }
+                <select name="pageSize" class="fodun-input" style="width:80px;" onchange="this.form.submit()">
+                    <option value="20"  selected="@s20">20</option>
+                    <option value="50"  selected="@s50">50</option>
+                    <option value="100" selected="@s100">100</option>
+                </select>
+            </form>
+        </div>
+
+        <!-- Tabla accesos -->
+        <div class="fodun-panel">
+            <div class="table-responsive">
+                <table class="fodun-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Email</th>
+                            <th>Resultado</th>
+                            <th>IP</th>
+                            <th>Motivo fallo</th>
+                            <th>Fecha y hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!accesos.Items.Any())
+                        {
+                            <tr><td colspan="6" class="text-center py-4" style="color:#999;">Sin registros.</td></tr>
+                        }
+                        @foreach (var log in accesos.Items)
+                        {
+                            <tr>
+                                <td>@log.Id</td>
+                                <td>@log.Email</td>
+                                <td class="text-center">
+                                    <span style="@(log.Exitoso ? "background:#155724;" : "background:#8B0000;") color:#fff;padding:2px 8px;border-radius:2px;font-size:0.75rem;font-weight:600;">
+                                        @(log.Exitoso ? "Exitoso" : "Fallido")
+                                    </span>
+                                </td>
+                                <td style="font-size:0.82rem;color:#666;">@(log.IpAddress ?? "—")</td>
+                                <td style="font-size:0.82rem;color:#8B0000;">@(log.MotivoFallo ?? "—")</td>
+                                <td style="font-size:0.82rem;">@log.FechaHora.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @if (accesos.TotalPages > 1)
+        {
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <span style="font-size:0.8rem;color:#888;">Página @accesos.PageNumber de @accesos.TotalPages</span>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item @(!accesos.HasPreviousPage ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-tab="accesos"
+                               asp-route-pageNumber="@(accesos.PageNumber - 1)"
+                               asp-route-pageSize="@pageSize"
+                               asp-route-exitoso="@Model.FiltroExitoso">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        @for (var p = 1; p <= accesos.TotalPages; p++)
+                        {
+                            <li class="page-item @(p == accesos.PageNumber ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-tab="accesos"
+                                   asp-route-pageNumber="@p" asp-route-pageSize="@pageSize"
+                                   asp-route-exitoso="@Model.FiltroExitoso">@p</a>
+                            </li>
+                        }
+                        <li class="page-item @(!accesos.HasNextPage ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-tab="accesos"
+                               asp-route-pageNumber="@(accesos.PageNumber + 1)"
+                               asp-route-pageSize="@pageSize"
+                               asp-route-exitoso="@Model.FiltroExitoso">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        }
+    }
+
+    @if (tab == "reservas" && Model.LogsReserva != null)
+    {
+        var logs = Model.LogsReserva;
+
+        <!-- Filtros -->
+        <div class="fodun-panel mb-3">
+            <div class="fodun-panel-header">Filtrar por acción</div>
+            <div class="p-3">
+                <form asp-action="Index" method="get">
+                    <input type="hidden" name="tab"        value="reservas" />
+                    <input type="hidden" name="pageNumber" value="1" />
+                    <input type="hidden" name="pageSize"   value="@pageSize" />
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="fodun-label">Acción</label>
+                            @{
+                                var selAcc0 = string.IsNullOrEmpty(Model.FiltroAccion)   ? "selected" : null;
+                                var selAcc1 = Model.FiltroAccion == "Creada"             ? "selected" : null;
+                                var selAcc2 = Model.FiltroAccion == "Confirmada"         ? "selected" : null;
+                                var selAcc3 = Model.FiltroAccion == "Cancelada"          ? "selected" : null;
+                            }
+                            <select name="accion" class="fodun-input">
+                                <option value="" selected="@selAcc0">Todas</option>
+                                <option value="Creada"    selected="@selAcc1">Creada</option>
+                                <option value="Confirmada" selected="@selAcc2">Confirmada</option>
+                                <option value="Cancelada" selected="@selAcc3">Cancelada</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn-fodun w-100 py-2">
+                                <i class="fas fa-filter me-1"></i>Filtrar
+                            </button>
+                        </div>
+                        <div class="col-md-2">
+                            <a asp-action="Index" asp-route-tab="reservas"
+                               class="btn-fodun-outline w-100 py-2 text-center d-block">Todos</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Contador + selector de página -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span style="font-size:0.82rem;color:#666;">
+                @if (logs.TotalCount > 0)
+                {
+                    <text>
+                        Mostrando @((logs.PageNumber - 1) * logs.PageSize + 1)
+                        – @(Math.Min(logs.PageNumber * logs.PageSize, logs.TotalCount))
+                        de <strong>@logs.TotalCount</strong> registros
+                    </text>
+                }
+                else { <text>Sin registros</text> }
+            </span>
+            <form asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+                <input type="hidden" name="tab"        value="reservas" />
+                <input type="hidden" name="pageNumber" value="1" />
+                <input type="hidden" name="accion"     value="@Model.FiltroAccion" />
+                <label class="fodun-label mb-0" style="white-space:nowrap;">Registros por página</label>
+                @{ var r20 = pageSize==20?"selected":null; var r50 = pageSize==50?"selected":null; var r100 = pageSize==100?"selected":null; }
+                <select name="pageSize" class="fodun-input" style="width:80px;" onchange="this.form.submit()">
+                    <option value="20"  selected="@r20">20</option>
+                    <option value="50"  selected="@r50">50</option>
+                    <option value="100" selected="@r100">100</option>
+                </select>
+            </form>
+        </div>
+
+        <!-- Tabla logs reserva -->
+        <div class="fodun-panel">
+            <div class="table-responsive">
+                <table class="fodun-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Reserva</th>
+                            <th>Usuario</th>
+                            <th>Acción</th>
+                            <th>Estado anterior</th>
+                            <th>Estado nuevo</th>
+                            <th>Total</th>
+                            <th>Fecha y hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!logs.Items.Any())
+                        {
+                            <tr><td colspan="8" class="text-center py-4" style="color:#999;">Sin registros.</td></tr>
+                        }
+                        @foreach (var log in logs.Items)
+                        {
+                            var accionStyle = log.Accion switch {
+                                "Creada"     => "background:#856404;color:#fff;",
+                                "Confirmada" => "background:#155724;color:#fff;",
+                                "Cancelada"  => "background:#8B0000;color:#fff;",
+                                _            => "background:#6c757d;color:#fff;"
+                            };
+                            string EstadoNombre(int? v) => v switch {
+                                1 => "Pendiente",
+                                2 => "Confirmada",
+                                3 => "Cancelada",
+                                _ => "—"
+                            };
+                            <tr>
+                                <td>@log.Id</td>
+                                <td class="text-center"><strong>#@log.ReservaId</strong></td>
+                                <td style="font-size:0.82rem;">@log.UsuarioEmail</td>
+                                <td>
+                                    <span style="@accionStyle padding:2px 8px;border-radius:2px;font-size:0.75rem;font-weight:600;">
+                                        @log.Accion
+                                    </span>
+                                </td>
+                                <td class="text-center" style="font-size:0.82rem;color:#777;">
+                                    @EstadoNombre(log.EstadoAnterior)
+                                </td>
+                                <td class="text-center" style="font-size:0.82rem;">
+                                    @EstadoNombre(log.EstadoNuevo)
+                                </td>
+                                <td class="text-center">$@log.TotalCalculado.ToString("N0")</td>
+                                <td style="font-size:0.82rem;">@log.FechaAccion.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @if (logs.TotalPages > 1)
+        {
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <span style="font-size:0.8rem;color:#888;">Página @logs.PageNumber de @logs.TotalPages</span>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item @(!logs.HasPreviousPage ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-tab="reservas"
+                               asp-route-pageNumber="@(logs.PageNumber - 1)"
+                               asp-route-pageSize="@pageSize"
+                               asp-route-accion="@Model.FiltroAccion">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        @for (var p = 1; p <= logs.TotalPages; p++)
+                        {
+                            <li class="page-item @(p == logs.PageNumber ? "active" : "")">
+                                <a class="page-link" asp-action="Index" asp-route-tab="reservas"
+                                   asp-route-pageNumber="@p" asp-route-pageSize="@pageSize"
+                                   asp-route-accion="@Model.FiltroAccion">@p</a>
+                            </li>
+                        }
+                        <li class="page-item @(!logs.HasNextPage ? "disabled" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-tab="reservas"
+                               asp-route-pageNumber="@(logs.PageNumber + 1)"
+                               asp-route-pageSize="@pageSize"
+                               asp-route-accion="@Model.FiltroAccion">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        }
+    }
+
+</div>

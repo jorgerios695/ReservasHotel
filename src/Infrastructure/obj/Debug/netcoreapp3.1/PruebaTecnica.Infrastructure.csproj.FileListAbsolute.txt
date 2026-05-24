@@ -1,0 +1,36 @@
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.AssemblyInfo.cs
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.deps.json
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.runtimeconfig.json
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.runtimeconfig.dev.json
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.pdb
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.pdb
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTe.CCC2DAE8.Up2Date
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.dll
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.pdb
+C:\Users\Peter\OneDrive\Escritorio\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.genruntimeconfig.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.csproj.AssemblyReference.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.AssemblyInfoInputs.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.AssemblyInfo.cs
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.deps.json
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.runtimeconfig.json
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.runtimeconfig.dev.json
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.dll
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Core.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\bin\Debug\netcoreapp3.1\PruebaTecnica.Application.pdb
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTe.CCC2DAE8.Up2Date
+C:\Jorge_Excellentiam\Jorge Rios\Prueba Tecnica\src\Infrastructure\obj\Debug\netcoreapp3.1\PruebaTecnica.Infrastructure.genruntimeconfig.cache

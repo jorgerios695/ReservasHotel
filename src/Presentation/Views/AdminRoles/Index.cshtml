@@ -1,0 +1,71 @@
+@using PruebaTecnica.Application.Features.Admin.Roles.Dtos
+@model IReadOnlyList<RolAdminDto>
+@{ ViewData["Title"] = "Gestión de Roles"; }
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-title mb-0">
+            <i class="fas fa-shield-alt me-2"></i>Gestión de Roles
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="btn-fodun-outline">
+            <i class="fas fa-arrow-left me-1"></i>Panel Admin
+        </a>
+    </div>
+
+    <div class="fodun-panel mb-3" style="padding:16px 20px;background:#fff8f0;border-left:4px solid #856404;">
+        <p class="mb-0" style="font-size:0.85rem;color:#856404;">
+            <i class="fas fa-info-circle me-1"></i>
+            Los roles del sistema están predefinidos. La asignación de roles a usuarios se realiza desde
+            <a asp-controller="AdminUsuarios" asp-action="Index" style="color:#8B0000;font-weight:600;">Gestión de Usuarios</a>.
+        </p>
+    </div>
+
+    <div class="fodun-panel">
+        <div class="table-responsive">
+            <table class="fodun-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre del rol</th>
+                        <th>Descripción</th>
+                        <th class="text-center">Usuarios asignados</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rol in Model)
+                    {
+                        var badgeStyle = rol.Nombre == "Administrador"
+                            ? "background:#8B0000;color:#fff;"
+                            : "background:#856404;color:#fff;";
+                        <tr>
+                            <td>@rol.Id</td>
+                            <td>
+                                <span style="@badgeStyle padding:3px 10px;border-radius:2px;font-size:0.8rem;font-weight:700;">
+                                    @rol.Nombre
+                                </span>
+                            </td>
+                            <td style="color:#555;font-size:0.88rem;">
+                                @(string.IsNullOrEmpty(rol.Descripcion) ? "—" : rol.Descripcion)
+                            </td>
+                            <td class="text-center">
+                                <strong style="font-size:1.1rem;">@rol.TotalUsuarios</strong>
+                                <span style="font-size:0.75rem;color:#888;display:block;">
+                                    @(rol.TotalUsuarios == 1 ? "usuario" : "usuarios")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a asp-controller="AdminUsuarios" asp-action="Index"
+                                   class="btn-fodun-outline btn-fodun-sm">
+                                    <i class="fas fa-users me-1"></i>Ver usuarios
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,43 @@
+@{ ViewData["Title"] = "Consultar Disponibilidad"; }
+
+<div class="container py-4">
+
+    <div class="section-title">
+        <i class="fas fa-calendar-check me-2"></i>Consultar Disponibilidad
+    </div>
+
+    <div class="fodun-panel mb-4">
+        <div class="fodun-panel-header">Ingrese los criterios de búsqueda</div>
+        <div class="p-3">
+            <form asp-action="Buscar" method="get" class="form-info-submit">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="fodun-label">Fecha de llegada</label>
+                        <input type="date" name="fechaInicio" class="fodun-input"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="fodun-label">Fecha de salida</label>
+                        <input type="date" name="fechaFin" class="fodun-input" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="fodun-label">Número de personas <small style="color:#999;">(opcional)</small></label>
+                        <input type="number" name="numPersonas" class="fodun-input" min="1" placeholder="Ej: 4" />
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn-fodun w-100 py-2">
+                            <i class="fas fa-search me-2"></i>Buscar disponibilidad
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a asp-action="Tarifas" class="btn-fodun-outline px-4 py-2">
+            <i class="fas fa-tags me-2"></i>Ver todas las tarifas
+        </a>
+    </div>
+
+</div>

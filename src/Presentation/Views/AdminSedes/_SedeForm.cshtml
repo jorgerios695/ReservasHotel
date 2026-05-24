@@ -1,0 +1,31 @@
+@using PruebaTecnica.Presentation.ViewModels.Admin
+@model SedeFormVm
+
+<div class="mb-3">
+    <label class="fodun-label">Nombre</label>
+    <input asp-for="Nombre" class="fodun-input" placeholder="Ej: Villeta" required />
+    <span asp-validation-for="Nombre" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label class="fodun-label">Ciudad</label>
+    <input asp-for="Ciudad" class="fodun-input" placeholder="Ej: Villeta" required />
+    <span asp-validation-for="Ciudad" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label class="fodun-label">Descripción</label>
+    <textarea asp-for="Descripcion" class="fodun-input" rows="2" placeholder="Descripción breve..."></textarea>
+</div>
+<div class="row g-3">
+    <div class="col-6">
+        <label class="fodun-label">Tipo</label>
+        <select asp-for="TipoSede" class="fodun-input">
+            <option value="1">Sede Recreativa</option>
+            <option value="2">Apartamento</option>
+        </select>
+    </div>
+    <div class="col-6">
+        <label class="fodun-label">Capacidad Máxima</label>
+        <input asp-for="CapacidadMaxima" type="number" class="fodun-input" min="1" required />
+        <span asp-validation-for="CapacidadMaxima" class="text-danger small"></span>
+    </div>
+</div>

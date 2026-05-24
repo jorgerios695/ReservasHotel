@@ -1,0 +1,39 @@
+@using PruebaTecnica.Presentation.ViewModels.Admin
+@model AlojamientoFormVm
+
+<div class="mb-3">
+    <label class="fodun-label">Sede</label>
+    <select asp-for="SedeId" class="fodun-input" asp-items="Model.Sedes" required>
+        <option value="">-- Seleccione sede --</option>
+    </select>
+    <span asp-validation-for="SedeId" class="text-danger small"></span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-8">
+        <label class="fodun-label">Nombre</label>
+        <input asp-for="Nombre" class="fodun-input" placeholder="Ej: Habitación 1" required />
+        <span asp-validation-for="Nombre" class="text-danger small"></span>
+    </div>
+    <div class="col-4">
+        <label class="fodun-label">Número</label>
+        <input asp-for="Numero" type="number" class="fodun-input" min="1" required />
+    </div>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-6">
+        <label class="fodun-label">Tipo</label>
+        <select asp-for="TipoAlojamiento" class="fodun-input">
+            <option value="1">Habitación</option>
+            <option value="2">Cabaña</option>
+            <option value="3">Apartamento</option>
+        </select>
+    </div>
+    <div class="col-6">
+        <label class="fodun-label">Capacidad Máxima</label>
+        <input asp-for="CapacidadMaxima" type="number" class="fodun-input" min="1" required />
+    </div>
+</div>
+<div class="mb-3">
+    <label class="fodun-label">Descripción</label>
+    <textarea asp-for="Descripcion" class="fodun-input" rows="2" placeholder="Descripción breve..."></textarea>
+</div>

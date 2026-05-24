@@ -1,0 +1,193 @@
+@model PruebaTecnica.Core.Results.PaginatedResult<PruebaTecnica.Application.Features.Disponibilidad.Dtos.TarifaDto>
+@{
+    ViewData["Title"] = "Tarifas";
+    var sedeId      = ViewBag.SedeId      as int?;
+    var numPersonas = ViewBag.NumPersonas as int?;
+    var pageSize    = (int)(ViewBag.PageSize ?? 10);
+}
+
+<div class="container py-4">
+
+    <div class="section-title">
+        <i class="fas fa-tags me-2"></i>Tarifas por Temporada
+    </div>
+
+    <!-- Filtros -->
+    <div class="fodun-panel mb-4">
+        <div class="fodun-panel-header">Filtrar tarifas</div>
+        <div class="p-3">
+            <form asp-action="Tarifas" method="get">
+                <input type="hidden" name="pageNumber" value="1" />
+                <input type="hidden" name="pageSize"   value="@pageSize" />
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="fodun-label">Sede</label>
+                        <select name="sedeId" class="fodun-input">
+                            <option value="">Todas las sedes</option>
+                            @foreach (var s in ViewBag.Sedes as IEnumerable<PruebaTecnica.Application.Features.Sedes.Dtos.SedeDto>
+                                              ?? new List<PruebaTecnica.Application.Features.Sedes.Dtos.SedeDto>())
+                            {
+                                var selSede = (sedeId == s.Id) ? "selected" : null;
+                                <option value="@s.Id" selected="@selSede">@s.Nombre</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="fodun-label">N° de personas</label>
+                        <input type="number" name="numPersonas" class="fodun-input"
+                               placeholder="Ej: 4" min="1"
+                               value="@(numPersonas.HasValue ? numPersonas.ToString() : "")" />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn-fodun w-100 py-2">
+                            <i class="fas fa-filter me-1"></i>Filtrar
+                        </button>
+                    </div>
+                    <div class="col-md-2">
+                        <a asp-action="Tarifas" class="btn-fodun-outline w-100 py-2 text-center d-block">Todas</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cabecera: total + selector de página -->
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <span style="font-size:0.82rem;color:#666;">
+            @if (Model.TotalCount > 0)
+            {
+                <text>
+                    Mostrando @((Model.PageNumber - 1) * Model.PageSize + 1)
+                    – @(Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount))
+                    de <strong>@Model.TotalCount</strong> tarifas
+                </text>
+            }
+            else
+            {
+                <text>Sin resultados</text>
+            }
+        </span>
+        <form asp-action="Tarifas" method="get" class="d-flex align-items-center gap-2">
+            <input type="hidden" name="pageNumber"  value="1" />
+            <input type="hidden" name="sedeId"      value="@sedeId" />
+            <input type="hidden" name="numPersonas" value="@numPersonas" />
+            <label class="fodun-label mb-0" style="white-space:nowrap;">Registros por página</label>
+            @{
+                var sel10 = pageSize == 10 ? "selected" : null;
+                var sel20 = pageSize == 20 ? "selected" : null;
+                var sel30 = pageSize == 30 ? "selected" : null;
+            }
+            <select name="pageSize" class="fodun-input" style="width:80px;" onchange="this.form.submit()">
+                <option value="10" selected="@sel10">10</option>
+                <option value="20" selected="@sel20">20</option>
+                <option value="30" selected="@sel30">30</option>
+            </select>
+        </form>
+    </div>
+
+    <!-- Tabla tarifas -->
+    <div class="fodun-panel">
+        <div class="table-responsive">
+            <table class="fodun-table">
+                <thead>
+                    <tr>
+                        <th>Sede</th>
+                        <th>Ciudad</th>
+                        <th>Alojamiento</th>
+                        <th>Nro.</th>
+                        <th>Temporada</th>
+                        <th>Personas</th>
+                        <th>Precio / Noche</th>
+                        <th>P. Adicional</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Items.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4" style="color:#999;">
+                                <i class="fas fa-search me-1"></i>
+                                No se encontraron tarifas con los filtros seleccionados.
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var t in Model.Items)
+                    {
+                        var badgeStyle = t.TipoTemporada == 2
+                            ? "background:#8B0000;color:#fff;"
+                            : t.TipoTemporada == 3
+                                ? "background:#856404;color:#fff;"
+                                : "background:#155724;color:#fff;";
+                        <tr>
+                            <td><strong>@t.NombreSede</strong></td>
+                            <td>@t.Ciudad</td>
+                            <td>@t.NombreAlojamiento</td>
+                            <td class="text-center">@t.NumeroAlojamiento</td>
+                            <td>
+                                <span style="@badgeStyle padding:2px 8px;border-radius:2px;font-size:0.75rem;font-weight:600;">
+                                    @t.NombreTemporada
+                                </span>
+                            </td>
+                            <td class="text-center">@t.NumeroPersonasMin – @t.NumeroPersonasMax</td>
+                            <td class="text-center">$@t.PrecioNoche.ToString("N0")</td>
+                            <td class="text-center">$@t.PrecioPersonaAdicional.ToString("N0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Paginación -->
+    @if (Model.TotalPages > 1)
+    {
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <span style="font-size:0.8rem;color:#888;">
+                Página @Model.PageNumber de @Model.TotalPages
+            </span>
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+
+                    <!-- Anterior -->
+                    <li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Tarifas"
+                           asp-route-pageNumber="@(Model.PageNumber - 1)"
+                           asp-route-pageSize="@pageSize"
+                           asp-route-sedeId="@sedeId"
+                           asp-route-numPersonas="@numPersonas">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+
+                    <!-- Páginas numeradas -->
+                    @for (var p = 1; p <= Model.TotalPages; p++)
+                    {
+                        <li class="page-item @(p == Model.PageNumber ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Tarifas"
+                               asp-route-pageNumber="@p"
+                               asp-route-pageSize="@pageSize"
+                               asp-route-sedeId="@sedeId"
+                               asp-route-numPersonas="@numPersonas">@p</a>
+                        </li>
+                    }
+
+                    <!-- Siguiente -->
+                    <li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Tarifas"
+                           asp-route-pageNumber="@(Model.PageNumber + 1)"
+                           asp-route-pageSize="@pageSize"
+                           asp-route-sedeId="@sedeId"
+                           asp-route-numPersonas="@numPersonas">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+    }
+
+</div>

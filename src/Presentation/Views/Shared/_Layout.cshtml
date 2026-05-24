@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema de Reservas FODUN</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+@{
+    var success = TempData["Success"] as string;
+    var error   = TempData["Error"]   as string;
+    var esAdmin = User.IsInRole("Administrador");
+
+    // Detectar sección activa para auto-expandir submenús
+    var ctrl   = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var inPerfilamiento = ctrl is "AdminUsuarios" or "AdminRoles";
+    var inParametria    = ctrl is "AdminSedes" or "AdminAlojamientos" or "AdminTemporadas" or "AdminTarifas";
+    var inPortal        = ctrl is "Sedes" or "Disponibilidad" or "Reservas";
+    var inOperaciones   = ctrl == "AdminReservas";
+    var inAuditorias    = ctrl == "AdminAuditorias";
+}
+
+@if (!string.IsNullOrEmpty(success) || !string.IsNullOrEmpty(error))
+{
+    <div id="__alerts" data-success="@success" data-error="@error" style="display:none;"></div>
+}
+
+<!-- HEADER FODUN -->
+<header class="fodun-header">
+    <div class="container-fluid px-4">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <div class="fodun-logo-circle">
+                    <i class="fas fa-building" style="font-size:1.6rem;"></i>
+                </div>
+                <div class="ms-1">
+                    <div style="color:#fff;font-size:1.4rem;font-weight:900;letter-spacing:2px;line-height:1;">FODUN</div>
+                    <div style="color:#f0d0d0;font-size:0.7rem;">Fondo de Docentes Universidad Nacional</div>
+                </div>
+                <div class="ms-3 ps-3 border-start border-light border-opacity-50">
+                    <div class="brand-title">SISTEMA DE RESERVAS</div>
+                    <div class="brand-subtitle">Sedes Recreativas y Apartamentos</div>
+                </div>
+            </div>
+            @if (User.Identity?.IsAuthenticated == true && esAdmin)
+            {
+                <div class="d-flex align-items-center gap-2" style="color:#f0d0d0;font-size:0.82rem;">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        <div style="font-weight:700;color:#fff;">@User.Identity!.Name</div>
+                        <div style="font-size:0.68rem;opacity:0.8;">Administrador</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</header>
+
+@if (esAdmin)
+{
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  LAYOUT ADMINISTRADOR: sidebar izquierdo + área de trabajo -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="d-flex flex-grow-1">
+
+        <!-- ── SIDEBAR ─────────────────────────────────────────── -->
+        <aside class="admin-sidebar">
+
+            <!-- ── SECCIÓN: PORTAL ──────────────────────────── -->
+            <div class="sb-section-label">Portal</div>
+
+            <a asp-controller="Sedes" asp-action="Index"
+               class="sb-link @(ctrl == "Sedes" ? "active" : "")">
+                <i class="fas fa-map-marker-alt sb-icon"></i>
+                <span>Sedes y Apartamentos</span>
+            </a>
+            <a asp-controller="Disponibilidad" asp-action="Index"
+               class="sb-link @(ctrl == "Disponibilidad" ? "active" : "")">
+                <i class="fas fa-calendar-check sb-icon"></i>
+                <span>Disponibilidad</span>
+            </a>
+            <a asp-controller="Disponibilidad" asp-action="Tarifas"
+               class="sb-link">
+                <i class="fas fa-tags sb-icon"></i>
+                <span>Tarifas</span>
+            </a>
+            <a asp-controller="Reservas" asp-action="Index"
+               class="sb-link @(ctrl == "Reservas" ? "active" : "")">
+                <i class="fas fa-bookmark sb-icon"></i>
+                <span>Mis Reservas</span>
+            </a>
+
+            <!-- ── SECCIÓN: OPERACIONES ────────────────────── -->
+            <div class="sb-section-label" style="margin-top:8px;">Operaciones</div>
+
+            <a asp-controller="AdminReservas" asp-action="Index"
+               class="sb-link @(inOperaciones ? "active" : "")">
+                <i class="fas fa-calendar-check sb-icon"></i>
+                <span>Gestión de Reservas</span>
+            </a>
+
+            <!-- ── SECCIÓN: CONFIGURACIÓN ───────────────────── -->
+            <div class="sb-section-label" style="margin-top:8px;">Configuración</div>
+
+            <!-- Perfilamiento (expandible) -->
+            <a class="sb-link sb-parent @(inPerfilamiento ? "active" : "")"
+               data-bs-toggle="collapse"
+               href="#sb-perfilamiento"
+               aria-expanded="@(inPerfilamiento ? "true" : "false")">
+                <i class="fas fa-users-cog sb-icon"></i>
+                <span>Perfilamiento</span>
+                <i class="fas fa-chevron-right sb-chevron ms-auto"></i>
+            </a>
+            <div class="collapse sb-sub @(inPerfilamiento ? "show" : "")" id="sb-perfilamiento">
+                <a asp-controller="AdminUsuarios" asp-action="Index"
+                   class="sb-sublink @(ctrl == "AdminUsuarios" ? "active" : "")">
+                    <i class="fas fa-user sb-icon"></i> Usuarios
+                </a>
+                <a asp-controller="AdminRoles" asp-action="Index"
+                   class="sb-sublink @(ctrl == "AdminRoles" ? "active" : "")">
+                    <i class="fas fa-shield-alt sb-icon"></i> Roles
+                </a>
+            </div>
+
+            <!-- Parametría (expandible) -->
+            <a class="sb-link sb-parent @(inParametria ? "active" : "")"
+               data-bs-toggle="collapse"
+               href="#sb-parametria"
+               aria-expanded="@(inParametria ? "true" : "false")">
+                <i class="fas fa-sliders-h sb-icon"></i>
+                <span>Parametría</span>
+                <i class="fas fa-chevron-right sb-chevron ms-auto"></i>
+            </a>
+            <div class="collapse sb-sub @(inParametria ? "show" : "")" id="sb-parametria">
+                <a asp-controller="AdminSedes" asp-action="Index"
+                   class="sb-sublink @(ctrl == "AdminSedes" ? "active" : "")">
+                    <i class="fas fa-hotel sb-icon"></i> Sedes
+                </a>
+                <a asp-controller="AdminAlojamientos" asp-action="Index"
+                   class="sb-sublink @(ctrl == "AdminAlojamientos" ? "active" : "")">
+                    <i class="fas fa-bed sb-icon"></i> Alojamientos
+                </a>
+                <a asp-controller="AdminTemporadas" asp-action="Index"
+                   class="sb-sublink @(ctrl == "AdminTemporadas" ? "active" : "")">
+                    <i class="fas fa-sun sb-icon"></i> Temporadas
+                </a>
+                <a asp-controller="AdminTarifas" asp-action="Index"
+                   class="sb-sublink @(ctrl == "AdminTarifas" ? "active" : "")">
+                    <i class="fas fa-dollar-sign sb-icon"></i> Tarifas
+                </a>
+            </div>
+
+            <!-- Auditorías -->
+            <a asp-controller="AdminAuditorias" asp-action="Index"
+               class="sb-link @(inAuditorias ? "active" : "")">
+                <i class="fas fa-shield-alt sb-icon"></i>
+                <span>Auditorías</span>
+            </a>
+
+            <!-- Cerrar sesión al fondo -->
+            <div class="mt-auto p-3" style="border-top:1px solid #f0f0f0;">
+                <form asp-action="Logout" asp-controller="Auth" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="sb-logout-btn">
+                        <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+                    </button>
+                </form>
+            </div>
+
+        </aside>
+
+        <!-- ── ÁREA DE CONTENIDO ─────────────────────────────── -->
+        <div class="d-flex flex-column flex-grow-1 min-width-0">
+
+            <!-- Topbar del área de trabajo -->
+            <div class="admin-topbar">
+                <span class="topbar-breadcrumb">
+                    <i class="fas fa-home me-1" style="color:var(--fodun-red);"></i>
+                    @(ViewData["Title"] ?? "Panel de Administración")
+                </span>
+                <div class="topbar-user">
+                    <i class="fas fa-user-circle" style="color:var(--fodun-red);"></i>
+                    <span>@User.Identity!.Name</span>
+                </div>
+            </div>
+
+            <main class="flex-grow-1 p-3">
+                @RenderBody()
+            </main>
+
+        </div>
+    </div>
+}
+else
+{
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  LAYOUT USUARIO NORMAL: navbar horizontal en la parte      -->
+    <!--  superior + contenido debajo                               -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <nav class="fodun-navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex flex-wrap align-items-center">
+                <a asp-controller="Sedes" asp-action="Index" class="nav-link">
+                    Sedes y Apartamentos
+                </a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Disponibilidad" asp-action="Index"   class="nav-link">Disponibilidad</a>
+                    <a asp-controller="Reservas"       asp-action="Index"   class="nav-link">Mis Reservas</a>
+                    <a asp-controller="Disponibilidad" asp-action="Tarifas" class="nav-link">Tarifas</a>
+                }
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Auth" asp-action="Login" class="nav-link">Ingreso y Registro</a>
+                }
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="nav-user d-flex align-items-center gap-2">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Bienvenido, @User.Identity!.Name</span>
+                    <form asp-action="Logout" asp-controller="Auth" method="post" class="d-inline ms-3">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-fodun btn-fodun-sm">Cerrar Sesión</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </nav>
+
+    <main class="flex-grow-1">
+        @RenderBody()
+    </main>
+}
+
+<!-- FOOTER -->
+<footer class="fodun-footer">
+    FODUN - Fondo de Docentes Universidad Nacional - Derechos Reservados &copy; @DateTime.Now.Year
+</footer>
+
+@await RenderSectionAsync("Modals", required: false)
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/js/fodun-alerts.js"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
